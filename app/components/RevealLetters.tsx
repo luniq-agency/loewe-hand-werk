@@ -2,7 +2,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, Variants, cubicBezier  } from "framer-motion";
 
 interface RevealLettersProps {
   text: string;
@@ -65,14 +65,14 @@ export default function RevealLetters({
     },
   };
 
-  const charVariants = {
-    hidden: { opacity: 0, y: initialY },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration, ease: [0.22, 0.8, 0.34, 1] }, // nice easeOut
-    },
-  };
+  const charVariants: Variants = {
+  hidden: { opacity: 0, y: initialY },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration, ease: cubicBezier(0.22, 0.8, 0.34, 1) },
+  },
+};
 
   // If not revealOnView -> always animate visible
   const animateState = revealOnView ? (inView ? "visible" : "hidden") : "visible";

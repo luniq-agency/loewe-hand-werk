@@ -35,10 +35,10 @@ export default function ContactForm() {
   const [visible, setVisible] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    console.log(form);
-  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  setForm({ ...form, [e.target.name]: e.target.value });
+  console.log(form);
+};
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,12 +100,12 @@ export default function ContactForm() {
             />
             <label htmlFor="email">Telefonnummer</label>
             <InputText
-              id="telefon"
-              name="telefon"
-              placeholder="Ihre Telefonnummer"
-              value={form.email}
-              onChange={handleChange}
-            />
+  id="telefon"
+  name="telefon"
+  placeholder="Ihre Telefonnummer"
+  value={form.telefon} // vorher war form.email
+  onChange={handleChange}
+/>
 
             <label>Gewünschte Leistung</label>
             <Dropdown
