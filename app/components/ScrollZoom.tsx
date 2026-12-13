@@ -1,9 +1,14 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, ReactNode } from "react";
 
-export default function ScrollZoom({ children }: { children: React.ReactNode }) {
+interface ScrollProps {
+  denom?: string;
+  children: ReactNode;
+  margin?: number;
+}
+export default function ScrollZoom({ denom, children, margin }: ScrollProps) {
   const ref = useRef(null);
 
   // Fortschritt des Scrollens über dem Element
@@ -15,10 +20,10 @@ export default function ScrollZoom({ children }: { children: React.ReactNode }) 
   });
 
   // Skaliere das Bild von 0.9 → 1.1
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1.1]);
+  const scale = useTransform(scrollYProgress, [0, 0.4], [0.75, 1]);
 
   return (
-    <motion.div ref={ref} style={{ scale }}>
+    <motion.div ref={ref} style={{ scale }} id={denom}>
       {children}
     </motion.div>
   );

@@ -1,22 +1,27 @@
+import type { Metadata } from "next";
 import AnimatedRoutes from "../../components/AnimatedRoutes";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
 import PageHero from "@/app/components/PageHero";
-import ServiceBox from "@/app/components/ServiceBox";
 import Reveal from "@/app/components/Reveal";
 import RevealStatic from "@/app/components/RevealStatic";
 
+export const metadata: Metadata = {
+  title: "Profil | LOEWE Meister. Hand. Werk.",
+  description:
+    "Seit Generationen steht LOEWE für meisterhafte Arbeit im Innen- und Außenbereich – ein familiengeführter Maler- und Fachbetrieb im Großraum Reutlingen.",
+};
+
 export default async function ProfilePage() {
 
-  return <AnimatedRoutes>
-    <Navbar />
+  return <>
     <main>
+      
       <PageHero 
-      title="Über uns"
+      title="LOEWE"
       left="Wir stellen"
       right="uns vor"
-      image="/fugenlos.jpeg"
+      image="/images/loewe-meister-hand-werk.jpg"
       />
+      <AnimatedRoutes>
       <section className="section-default">
         <Reveal denom="content-centered">
         <h2 className="h2-left">Über LOEWE</h2>
@@ -32,15 +37,8 @@ export default async function ProfilePage() {
 <img className="about-image" src="/images/about-banner.jpg"/>
 </RevealStatic>
       </section>
-      <section>
-        <div className="content section-content">
-          <h2 className="h2-left">Unsere Leistungen für fugenlose Oberflächen</h2>
-          
-        </div>
-        
-      </section>
-  <Footer />
+    </AnimatedRoutes>
   </main>
-  </AnimatedRoutes>
+</>
   ;
 }

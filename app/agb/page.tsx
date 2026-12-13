@@ -1,10 +1,14 @@
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "AGB | LOEWE Meister. Hand. Werk.",
+  description:
+    "Allgemeine Geschäftsbedingungen von LOEWE Meister. Hand. Werk.",
+};
 
 export default function AgbPage() {
     return (
         <main>
-<Navbar />
 <section style={{display:"flex",flexDirection:"column",alignContent:"center",justifyContent:"center",paddingTop:"10rem"}}>
     <h1 style={{fontSize:"3rem",marginBottom:"2rem"}}>AGB</h1>
     <div style={{maxWidth:800}}>
@@ -109,7 +113,6 @@ Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die 
 </div>
     
 </section>
-<Footer />
         </main>
     )
 }

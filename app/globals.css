@@ -1,8 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
-@import 'primeicons/primeicons.css';
+@import "primeicons/primeicons.css";
+
+@font-face {
+  font-family: "Poiret One";
+  font-weight: 300;
+  src: url("/fonts/PoiretOne-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PrimeIcons";
+  src: url("/fonts/primeicons.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Poppins";
@@ -36,43 +49,28 @@
   font-display: swap;
 }
 
-/* ============================
-   GWENDOLYN (TTF)
-============================= */
-
-@font-face {
-  font-family: "Gwendolyn";
-  src: url("/fonts/gwendolyn/Gwendolyn-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Gwendolyn";
-  src: url("/fonts/gwendolyn/Gwendolyn-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 html {
   scroll-behavior: auto;
   scroll-padding-top: 8rem;
 }
 
 :root {
-  --background: #F4F1EB;
+  --background: #f4f1eb;
   --background-secondary: rgba(30, 30, 30, 1);
   --foreground: #000000;
 
-  --primary: #a2d2ec;
+  --primary: #a65347;
+
+  --earth-red: #a65347;
+  --smoke-green: #737c70;
+  --denim-blue: #718797;
+  --mustard: #c59c5d;
 }
 
 .about-image {
   max-height: 720px;
   object-fit: cover;
-  width: 100%
+  width: 100%;
 }
 
 .arrow-box {
@@ -94,7 +92,8 @@ body {
   background-size: cover;
   color: var(--foreground);
   font-family: "Poppins", sans-serif;
-  font-weight: 300;
+  font-size: 18px;
+  font-weight: 400;
   margin: 0px;
   min-height: 100vh;
   overscroll-behavior: none;
@@ -174,6 +173,379 @@ button {
   grid-template-columns: 1fr 1fr;
 }
 
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* 404-Seite – app/not-found.tsx */
+.notfound {
+  min-height: 80vh;
+  padding-top: 10rem;
+}
+
+.notfound-title {
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.notfound-title .h1 {
+  font-size: inherit;
+}
+
+.notfound-code {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  margin-top: 48px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Einblenden beim Laden, unabhängig vom Scrollen (die Seite ist oft kurz) */
+.notfound-fade {
+  animation: notfound-fade-in 0.6s ease-out both;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes notfound-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notfound-fade {
+    animation: none;
+  }
+}
+
+.notfound-links {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 64px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.notfound-link {
+  border: 1px solid var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  position: relative;
+  text-align: left;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+}
+
+.notfound-link:hover {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+.notfound-link-title {
+  font-family: "Poiret One";
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.notfound-link-text {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.notfound-link-arrow {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  transition: transform 0.3s ease-out;
+}
+
+.notfound-link:hover .notfound-link-arrow {
+  transform: translateX(6px);
+}
+
+@media only screen and (max-width: 768px) {
+  .notfound-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Farbfächer – components/farbfaecher/FarbFaecher.tsx */
+.farbfaecher {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+.farbfaecher-fan-wrapper {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 2rem;
+  width: 100%;
+}
+
+.farbfaecher-fan {
+  flex-shrink: 0;
+  height: 360px;
+  position: relative;
+  width: 640px;
+}
+
+button.farbfaecher-strip {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px 6px 2px 2px;
+  bottom: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  height: 300px;
+  left: 50%;
+  padding: 0;
+  position: absolute;
+  text-transform: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 0.35s ease;
+  width: 54px;
+}
+
+button.farbfaecher-strip:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+button.farbfaecher-strip.is-active {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+button.farbfaecher-strip:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.farbfaecher-strip-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  left: 50%;
+  letter-spacing: 0.04em;
+  position: absolute;
+  top: 14px;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.farbfaecher-pivot {
+  background-color: var(--foreground);
+  border: 3px solid var(--background);
+  border-radius: 50%;
+  bottom: 14px;
+  height: 22px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 22px;
+  z-index: 100;
+}
+
+.farbfaecher-detail {
+  align-items: stretch;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.farbfaecher-preview {
+  align-self: start;
+  aspect-ratio: 1600 / 1066;
+  border: 1px solid var(--foreground);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.farbfaecher-room-photo {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Farbschicht: nur sichtbar, wo die Maske die Wand markiert */
+.farbfaecher-wall-tint {
+  -webkit-mask-image: url("/images/farbfaecher/raum-wand-maske.png");
+  mask-image: url("/images/farbfaecher/raum-wand-maske.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  transition: background-color 0.4s ease, opacity 0.2s ease;
+}
+
+.farbfaecher-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.farbfaecher-gruppe {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.farbfaecher-name {
+  text-align: left;
+}
+
+.farbfaecher-werte {
+  border-bottom: 1px solid var(--foreground);
+  border-top: 1px solid var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+  padding: 0.75rem 0;
+}
+
+.farbfaecher-werte div {
+  display: flex;
+  font-size: 0.9rem;
+  justify-content: space-between;
+}
+
+.farbfaecher-werte dt {
+  font-weight: 600;
+}
+
+.farbfaecher-werte dd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0;
+}
+
+.farbfaecher-slider-label {
+  display: flex;
+  font-size: 0.85rem;
+  font-weight: 600;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+
+.farbfaecher-slider {
+  cursor: pointer;
+  width: 100%;
+}
+
+.farbfaecher-hint,
+.farbfaecher-disclaimer {
+  font-size: 0.8rem;
+}
+
+.farbfaecher-disclaimer {
+  opacity: 0.7;
+}
+
+@media only screen and (max-width: 768px) {
+  .farbfaecher-fan-wrapper {
+    height: 220px;
+  }
+
+  .farbfaecher-fan {
+    transform: scale(0.55);
+    transform-origin: top center;
+  }
+
+  .farbfaecher-detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+}
+
+/* Standortkarte (components/map/LocationMap.tsx) */
+.location-map {
+  border: 1px solid var(--foreground);
+  margin-top: 2rem;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  z-index: 0; /* Leaflet-Ebenen unter Navbar/Sidebar halten */
+}
+
+.location-map .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.location-map-placeholder {
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 1.25rem;
+  height: 100%;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.map-marker {
+  background: transparent;
+  border: none;
+}
+
+.map-marker-inner {
+  align-items: center;
+  background-color: white;
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.map-marker-inner img {
+  height: 30px;
+  object-fit: contain;
+  width: 30px;
+}
+
+.contact-cell {
+  padding: 2rem;
+  width: 100%;
+}
+
+#contact-cell-left {
+  border-right: 1px solid black;
+}
+
+.contact-grid {
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  display: flex;
+  width: 100%;
+}
+
+.contact-row {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
 .content {
   align-items: center;
   display: flex;
@@ -204,7 +576,7 @@ button {
   justify-content: end;
   display: flex;
   max-width: 200px;
-  width: 100%
+  width: 100%;
 }
 
 .counter-button {
@@ -221,7 +593,7 @@ button {
 .event-card {
   border: 1px solid rgba(83, 83, 83, 1);
   border-radius: 20px;
-  width: 100%
+  width: 100%;
 }
 
 .event-container {
@@ -300,8 +672,12 @@ button {
 }
 
 #events-section-background {
-  background: #A2D2EC;
-  background: radial-gradient(circle, rgba(162, 210, 236, 1) 0%, rgba(0, 0, 80, 1) 10%);
+  background: #a2d2ec;
+  background: radial-gradient(
+    circle,
+    rgba(162, 210, 236, 1) 0%,
+    rgba(0, 0, 80, 1) 10%
+  );
 }
 
 footer {
@@ -371,30 +747,8 @@ form {
 }
 
 .gallery-image {
-  max-width: 480px;
-}
-
-#gallery-1 {
-  position: absolute;
-  left: 20%;
-}
-
-#gallery-2 {
-  position: absolute;
-  right: 10vw;
-  top: 30%;
-}
-
-#gallery-3 {
-  position: absolute;
-  left: 2vw;
-  bottom: 40vh;
-}
-
-#gallery-4 {
-  position: absolute;
-  right: 7vw;
-  bottom: 10%;
+  width: 100%;
+  max-width: 100vw;
 }
 
 .hero-content {
@@ -441,8 +795,7 @@ h2,
 h3,
 .h3,
 h4 {
-  font-family: "Poiret One", serif;
-  font-weight: 500;
+  font-family: "Poiret One", sans-serif;
   line-height: 1em;
   margin: 0px;
   text-align: center;
@@ -484,20 +837,8 @@ h2,
   font-size: 1.2rem;
 }
 
-.h2-fancy {
-  font-family: Gwendolyn;
-  font-size: 8rem;
-  font-weight: 100;
-  margin-top: -2rem;
-  stroke: #ffcfef;
-  stroke-width: 1px;
-  text-transform: none;
-  -webkit-text-stroke-color: #ffcfef;
-  -webkit-text-stroke-width: 1px;
-}
-
 h3 {
-  font-size: 32px;
+  font-size: 2rem;
 }
 
 .hover-line {
@@ -508,23 +849,28 @@ h3 {
   margin-right: 12px;
 }
 
+.icon-container {
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  width: fit-content;
+}
+
 .image-gallery {
   position: relative;
-  height: 200vh;
+  height: auto;
 }
 
 input,
-.p-dropdown {
-  background-color: var(--background);
-  border: 1px solid #555555;
-  border-radius: 8px;
+.p-dropdown,
+.p-inputtextarea {
+  border-bottom: 1px solid #555555;
+  font-size: 0.9rem;
   margin-bottom: 1rem;
-  padding: 0.75rem 1rem;
+  outline: none !important;
+  padding: 0.5rem 0rem;
   transition: all 0.3s ease-out;
-}
-
-input:focus {
-  border-color: var(--primary);
 }
 
 .input-transparent {
@@ -582,6 +928,11 @@ li {
   flex-grow: 1;
 }
 
+.line-vertical {
+  border: 1px solid black;
+  height: 100%;
+}
+
 .link-inline {
   color: var(--primary);
 }
@@ -609,8 +960,76 @@ li {
   z-index: 100;
 }
 
+.loader-page {
+  align-items: center;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+}
+
+.loader-wrapper {
+  align-items: center;
+  display: flex;
+  gap: 2rem;
+  height: 100vh;
+  justify-content: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+/* Preloader: nur beim ersten Besuch (siehe components/Preloader.tsx) */
+.preloader {
+  align-items: center;
+  background: var(--background) url("/fassade.jpg") center / cover;
+  display: none;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  transition: opacity 0.5s ease;
+  z-index: 10000;
+}
+
+html.show-preloader .preloader {
+  display: flex;
+}
+
+html.show-preloader {
+  overflow: hidden;
+}
+
+html.preloader-done .preloader {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-line-left {
+  animation: preloader-grow 1.5s ease forwards;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.preloader-line-right {
+  animation: preloader-grow 1.5s ease forwards;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes preloader-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .logo-footer {
   width: 160px;
+}
+
+.logo-inverted {
+  filter: invert();
+  transition: all 0.3s ease-out;
 }
 
 .logo-mobile {
@@ -624,8 +1043,14 @@ li {
 }
 
 #logo-translucent {
-  opacity: 0.1;
+  bottom: 0px;
+  max-width: 480px;
+  opacity: 0.05;
+  position: absolute;
   width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .marquee-wrapper {
@@ -644,11 +1069,28 @@ li {
 }
 
 .menu-icon {
+  transition: filter 0.3s ease-out;
   width: 24px;
 }
 
+/* Weiße Navbar-Elemente über dunklen Hero-Bildern – siehe Navbar.tsx */
+.menu-icon-light {
+  filter: invert(1);
+}
+
+.navbar-inner .line,
+.navbar-inner .line-light {
+  transition: border-color 0.3s ease-out;
+}
+
+.logo {
+  transition: filter 0.3s ease-out;
+}
+
 .menu-mobile {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .menu-wrapper {
@@ -660,7 +1102,7 @@ li {
   text-transform: uppercase;
 }
 
-.menu-wrapper>.p-button {
+.menu-wrapper > .p-button {
   background-color: var(--background);
   border: none;
   border-radius: 0px;
@@ -670,11 +1112,11 @@ li {
   width: 40px;
 }
 
-.menu-wrapper>.p-button:hover {
+.menu-wrapper > .p-button:hover {
   background-color: transparent;
 }
 
-.menu-wrapper>.p-button:focus-visible {
+.menu-wrapper > .p-button:focus-visible {
   outline-width: 0px;
 }
 
@@ -706,30 +1148,61 @@ li {
   gap: 1.5rem;
 }
 
-.navbar-moving {
-  top: 0px;
-}
-
 .navbar-wrapper {
   display: flex;
   justify-content: center;
+  left: 0;
   padding: 1rem;
-  position: absolute;
+  position: fixed; /* bleibt beim Scrollen sichtbar (Desktop und mobil) */
+  top: 0;
+  transition: padding 0.25s ease;
   width: 100%;
   z-index: 90;
 }
 
+.navbar-wrapper.navbar-moving {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 1rem;
+}
+
 .nav-item-with-sub {
+  max-width: 400px;
   position: relative;
+  z-index: 3;
+}
+
+#notiz {
+  grid-column: span 2;
 }
 
 .overlay {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: contrast(0.8);
   height: 100%;
   position: absolute;
   top: 0;
   width: 100%;
   z-index: 2;
+}
+
+.p-accordion-content {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0rem;
+}
+
+.p-accordion-header-text {
+  color: white;
+  font-size: 3rem;
+  font-family:
+    "Poiret One",
+    sans serif;
+  text-transform: uppercase;
+}
+
+.p-accordion-toggle-icon {
+  filter: invert();
+  order: 2;
 }
 
 .p-column-title {
@@ -768,15 +1241,14 @@ li {
   gap: 2rem;
 }
 
-.p-dropdown {
-  min-height: 50px;
+.p-dropdown-item {
+  padding: 0.5rem 1rem;
 }
 
 .p-dropdown-items-wrapper {
   background-color: var(--background);
-  border: 1px solid #ebebeb;
-  border-radius: 8px;
-  padding: 0.5rem;
+  border: 1px solid var(--smoke-green);
+  border-radius: 0px;
 }
 
 .p-galleria-thumbnail-wrapper {
@@ -838,7 +1310,7 @@ p-inputtext:focus-visible {
   background-color: transparent;
 }
 
-.p-sidebar-icon>svg {
+.p-sidebar-icon > svg {
   height: 20px;
   width: 20px;
 }
@@ -872,28 +1344,60 @@ p-inputtext:focus-visible {
   width: 100%;
 }
 
-.rainbow-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  filter: blur(5px);
-  background: linear-gradient(90deg,
-      #FCF4C9,
-      #FEE3E2,
-      #FBCDF2,
-      #E8BEFA,
-      #ABBFFF,
-      #BBF3C0);
+/* Akzentfarben für die farbigen Partner-Karten */
+#partner-2 {
+  background-color: var(--denim-blue);
+}
 
-  /* Start komplett links außerhalb */
-  transform: translateX(-100%);
+#partner-4 {
+  background-color: var(--earth-red);
+}
+
+#partner-6 {
+  background-color: var(--smoke-green);
+}
+
+/* Double-Shutter-Hover: erst Akzentfarbe 1, dann Akzentfarbe 2 von links einfahren */
+.rainbow-btn {
+  --shutter-1: var(--earth-red);
+  --shutter-2: var(--denim-blue);
+}
+
+.rainbow-btn::before,
+.rainbow-btn::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-101%);
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
   z-index: 0;
 }
 
+.rainbow-btn::before {
+  background-color: var(--shutter-1);
+  transition-delay: 0.15s; /* beim Verlassen fährt Farbe 1 als zweite raus */
+}
+
+.rainbow-btn::after {
+  background-color: var(--shutter-2);
+  transition-delay: 0s;
+}
+
 .rainbow-btn:hover::before {
   transform: translateX(0);
-  /* rainbow fährt rein */
+  transition-delay: 0s;
+}
+
+.rainbow-btn:hover::after {
+  transform: translateX(0);
+  transition-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-btn::before,
+  .rainbow-btn::after {
+    transition: none;
+  }
 }
 
 .rainbow-btn span {
@@ -941,30 +1445,48 @@ section {
   width: 100%;
 }
 
+#section-partner {
+  padding-top: 20rem;
+}
+
 .service-banner {
-  background-color: red;
+  background-color: var(--background-secondary);
+  background-position: center;
   background-size: cover;
   display: flex;
   min-height: 800px;
 }
 
 .service-box-content {
+  align-items: center;
   display: flex;
-  justify-content: start;
+  font-size: 0.9rem;
+  justify-content: center;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem 0rem;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+.service-box-image {
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
 .service-grid {
   display: grid;
-  gap: 4rem;
+  gap: 1rem;
   grid-template-columns: 1fr 1fr 1fr;
 }
 
 .service-overlay {
   align-items: end;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.25) 75%, rgba(0, 0, 0, 0.9));
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.9)
+  );
   color: white;
   display: flex;
   flex-direction: row;
@@ -978,17 +1500,6 @@ section {
   font-family: "Poiret One";
   font-size: 2.5rem;
   text-transform: uppercase;
-}
-
-.sidebar-link,
-.p-accordion-header-text {
-  color: rgba(255, 255, 255, 0.5);
-  font-family: "Poiret One";
-  font-size: 3rem;
-  font-weight: 600;
-  line-height: 1.5em;
-  text-transform: uppercase;
-  transition: all 0.3s ease-out;
 }
 
 .sidebar-link:hover {
@@ -1019,7 +1530,7 @@ section {
   height: fit-content;
   padding: 4rem 4rem;
   position: sticky;
-  top: 0;
+  top: 40;
   width: 100%;
 }
 
@@ -1038,6 +1549,12 @@ section {
   gap: 1.5rem;
   justify-content: center;
   width: 100%;
+}
+
+#social-menu {
+  position: absolute;
+  filter: invert();
+  bottom: 5rem;
 }
 
 .sold-out {
@@ -1118,8 +1635,6 @@ th {
   width: 100%;
 }
 
-
-
 .total {
   background-color: aliceblue;
   border-radius: 0px 20px 20px 0px;
@@ -1133,10 +1648,8 @@ td {
 }
 
 ul {
-  max-width: 560px;
   width: 100%;
 }
-
 
 @keyframes spin {
   0% {
@@ -1148,13 +1661,13 @@ ul {
   }
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 968px) {
   .button-row {
     flex-direction: column;
     gap: 1rem;
   }
 
-  .button-row>button {
+  .button-row > button {
     width: 100%;
   }
 
@@ -1167,6 +1680,21 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  #contact-cell-left {
+    border-bottom: 1px solid black;
+    border-right: none;
+    width: 100vw;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-grid {
+    flex-direction: column;
   }
 
   #copyright {
@@ -1233,21 +1761,25 @@ ul {
 
   h1,
   .h1 {
-    font-size: 4rem;
+    font-size: 3rem;
   }
 
   .h1-fancy {
-    font-size: 3.5rem;
+    font-size: 2rem;
   }
 
   .h1-heading {
     font-size: 1.5rem;
   }
 
+  .h1-mobile {
+    font-size: 2rem !important;
+  }
+
   h2,
   .h2,
   .h2-left {
-    font-size: 2.5rem;
+    font-size: 1.75rem;
   }
 
   .h2-left {
@@ -1265,16 +1797,21 @@ ul {
 
   .image-gallery {
     position: "relative";
-    height: auto
+    height: auto;
   }
 
   #lega-links {
     order: 1;
   }
 
+  .loader-wrapper {
+    max-width: 95vw;
+  }
+
   #logo {
     filter: invert !important;
     width: 64px !important;
+    transition: all 0.3s ease-out;
   }
 
   .logo-mobile {
@@ -1288,8 +1825,9 @@ ul {
   }
 
   #logo-translucent {
-    opacity: 0.1;
+    opacity: 0.04;
     width: 100%;
+    z-index: 1;
   }
 
   #menu-context {
@@ -1300,25 +1838,23 @@ ul {
     display: none;
   }
 
-  .menu-mobile {
-    display: block;
-  }
-
   .menu-icon {
     width: 40px;
   }
 
   .menu-wrapper {
-    display: block;
+    display: flex;
+    justify-content: end;
     font-size: 2rem;
+    min-width: none;
     width: auto;
   }
 
-  .menu-wrapper>button {
+  .menu-wrapper > button {
     padding: 0px;
   }
 
-  .menu-wrapper:hover>button {
+  .menu-wrapper:hover > button {
     background-color: black;
     padding: 0px;
   }
@@ -1336,6 +1872,7 @@ ul {
   }
 
   .navbar-inner {
+    gap: 1rem;
     justify-content: space-between;
   }
 
@@ -1350,10 +1887,6 @@ ul {
     position: fixed;
   }
 
-  .navbar-inner>.line {
-    border: 0.5px solid var(--background);
-  }
-
   .nav-item-wrapper {
     margin-bottom: 1.5rem;
   }
@@ -1362,17 +1895,16 @@ ul {
     font-size: 0.9rem;
   }
 
-  .p-accordion-content {
-    display: flex;
-    flex-direction: column;
-  }
-
   .p-dialog {
     height: 100%;
   }
 
   .p-sidebar {
     width: 100vw;
+  }
+
+  .p-sidebar-close {
+    background-color: transparent;
   }
 
   #partner-1 {
@@ -1430,7 +1962,6 @@ ul {
     font-size: 1.5rem;
   }
 
-
   .p-accordion-header-text {
     color: white;
     font-size: 2rem;
@@ -1463,9 +1994,10 @@ ul {
     order: 2;
   }
 
-  .p-accordion-toggle-icon {
+  #social-menu {
+    position: absolute;
     filter: invert();
-    order: 2;
+    bottom: 5rem;
   }
 
   #ticket-button {

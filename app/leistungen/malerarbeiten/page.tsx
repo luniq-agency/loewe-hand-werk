@@ -1,62 +1,95 @@
-import ReservationForm from "../../components/ReservationForm";
-import AnimatedRoutes from "../../components/AnimatedRoutes";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
-import GuestListForm from "../../components/ContactForm";
+import type { Metadata } from "next";
+import AnimatedRoutes from "@/app/components/AnimatedRoutes";
 import PageHero from "@/app/components/PageHero";
-import ServiceBox from "@/app/components/ServiceBox";
+import ServiceBox from "@/app/components/cards/ServiceBox";
 import Reveal from "@/app/components/Reveal";
+import AngebotCTA from "@/app/components/AngebotCTA";
 
-export default async function FugenlosPage() {
+export const metadata: Metadata = {
+  title: "Malerarbeiten | LOEWE Meister. Hand. Werk.",
+  description:
+    "LOEWE Hand. Werk. ist Ihr Maler in Reutlingen: Malerarbeiten, Tapezieren, Lackieren & Lasieren, Innenputz, Akustikbeläge und Komplettrenovierungen.",
+};
 
-  return <AnimatedRoutes>
-    <Navbar />
+export default function MalerarbeitenPage() {
+  return <>
     <main>
-      <PageHero 
-      title="Fugenlos"
-      left="Nahtlos"
-      right="Modern"
-      image="/fugenlos.jpeg"
+      <PageHero
+        left="Wir bringen"
+        title="Farbe"
+        right="ins Leben"
+        image="/images/leistungen/malerarbeiten.jpeg"
       />
-      <section className="section-default">
-        <Reveal denom="content-centered">
-        <h2 className="h2-left">Nahtlose Schönheit für Ihr Badezimmer</h2>
-        <p className="mobile-left" style={{maxWidth:640}}>Fugenlos – dieses Prädikat verspricht eine einzigartige Kombination aus Eleganz, Funktionalität und Komfort. Der nahtlose Ansatz verwandelt Badezimmer in einen Hingucker, der ein zeitloses Design spielend leicht mit Robustheit verbindet.</p>
+      <AnimatedRoutes>
+        <section className="section-default">
+          <Reveal denom="hero-content max-800">
+            <div className="line"></div>
+            <h2 className="h2-left">Wir setzen Akzente</h2>
+            <div className="line"></div>
+          </Reveal>
+          <Reveal denom="content-centered">
+            <p style={{ marginTop: 64, maxWidth: 640 }} className="mobile-left">Loewe Hand. Werk. ist Ihr Maler in Reutlingen und Umgebung. Unser Motto, KREATIV. NACHHALTIG. ANREGEND., bringen wir mit unseren Malerleistungen auch in Ihr Zuhause.</p>
+            <p className="mobile-left" style={{ maxWidth: 640 }}>Unsere Leistungen gehen dabei weit über klassische Malerarbeiten hinaus. Ob Tapezieren, Lackieren, Verputzen oder das Verlegen von Akustikbelägen – Loewe Hand. Werk. ist Ihr Partner für anspruchsvolle Arbeiten.</p>
+            <p className="mobile-left" style={{ maxWidth: 640 }}>Dabei profitieren Sie von unserer jahrelangen Expertise. Unser Team weiß genau, worauf es ankommt, und liefert einwandfreie Arbeit.</p>
+          </Reveal>
+        </section>
+        <section>
+          <div className="content section-content">
+            <h2 className="h2-left">Unsere Malerleistungen</h2>
+            <div className="service-grid">
+              <ServiceBox
+                title="Malerarbeiten"
+                body={`Im Vorfeld der Malerarbeiten beraten wir Sie gerne, wie sich gewünschte Farbwirkungen erzielen lassen und welche Farben sich dafür eignen.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dank der unendlichen Gestaltungsmöglichkeiten in Form, Farbe und Struktur kommt auch die Individualität nicht zu kurz. Auf Wunsch verleihen wir Ihrem Badezimmer den persönlichen Touch, den es so kein zweites Mal gibt.</p>
+Neben der Wahl des Farbtons informieren wir Sie umfassend über die Eigenschaften der verwendeten Farbe (z.B. Witterungsbeständigkeit, Abriebfestigkeit etc.), damit Sie lange Freude an Ihrem neuen Anstrich haben.`}
+                image="/images/leistungen/malerarbeiten-malen.jpg"
+                alt="Ein Maler streicht eine Wand."
+              />
+              <ServiceBox
+                title="Tapezierarbeiten"
+                body={`Wir bieten Ihnen einen Rundum-Service bei der Neutapezierung Ihrer Wände – von der Tapetenauswahl über das fachkundige Entfernen alter Tapeten hin zu Grundierungs-, Putz- und Spachtelarbeiten sowie maßgenauem Aufbringen der neuen Tapeten.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dabei bieten fugenlose Oberflächen nicht nur optische Vorteile. Sie beugen Schimmel vor und sind dank ihrer einfachen Reinigung eine hygienische Lösung, die Ihr Badezimmer in ein echtes Unikat verwandeln werden.</p>
+Für aufregende Effekttapeten und weitere Schmucktechniken schauen Sie sich auch unsere Leistungen für dekorative Wandgestaltung an!`}
+                image="/images/leistungen/malerarbeiten-tapezieren.jpg"
+                alt="Eine Wand wird tapeziert."
+              />
+              <ServiceBox
+                title="Lackieren & Lasieren"
+                body={`Der Neugestaltung Ihrer Innen- und Außenräume sind keine Grenzen gesetzt, wenn Sie auch Ihre Fenster und Türen in das Farbkonzept integrieren.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dank unserer jahrelangen Erfahrung in der Planung, Konstruktion und der Pflege fugenloser Badezimmer wissen wir ganz genau, worauf es ankommt.</p>
+Mit hochwertigen Lacken auf Holz, Kunststoff oder Metall strahlt ihre Küche, der Balkon oder die Fensterfront in neuem Glanz.`}
+                image="/images/leistungen/malerarbeiten-lackieren.jpg"
+                alt="Ein Fensterrahmen wird lackiert."
+              />
+              <ServiceBox
+                title="Innenputzarbeiten"
+                body={`Wir verputzen Ihre Wände – ob Neuverputzung oder Putzsanierung im Bestand. Wir bereiten Ihre Wände mit Gipsputz, Kalkputz, Lehmputz, Silikonputz oder Silikatputz vor.
 
-<p className="mobile-left" style={{maxWidth:640}}>Das Ergebnis: moderne Räume, die Ihrem Zuhause einen Hauch von Luxus verleihen.</p>
-</Reveal>
-      </section>
-      <section>
-        <div className="content section-content">
-          <h2 className="h2-left">Unsere Leistungen für fugenlose Oberflächen</h2>
-          <div className="service-grid">
-        <ServiceBox
-        title="Design und Planung"
-        body="Der Schritt zum fugenlosen Raum beginnt bei der Planung. Gemeinsam mit Ihnen entwerfen wir ein Design, dass Ihren Vorstellungen entspricht."
-        alt="Ein Foto zeigt die Planung eines fugenlosen Badezimmers"
-        image="/fugenlos.jpeg"/>
-        <ServiceBox
-        title="Aufbringung"
-        body="Dank unserer jahrelangen Erfahrung bringen wir fugenlose Oberflächen in Rekordzeit auf. Unsere Arbeit lässt keine Fragen offen, damit Sie Ihre neuen Innenräume problemlos genießen können."
-        image="/fugenlos.jpeg"
-        alt="Ein Mann bringt eine fugenlose Oberfläche auf." />
-        <ServiceBox
-        title="Reinigung und Pflege"
-        body="Reinigung und eine Erneuerung der Oberflächen gehören ebenfalls zu unserem Angebot. Falls gewünscht, können Ihre Räume auch in anderen Farbtönen überarbeitet werden."
-        alt="Ein Foto zeigt die Planung eines fugenlosen Badezimmers"
-        image="/fugenlos.jpeg"/>
-        </div>
-        </div>
-        
-      </section>
-  <Footer />
-  </main>
-  </AnimatedRoutes>
-  ;
+Glatte Oberflächen und passgenaue Aussparungen für Anschlüsse sowie Fenster und Türen sind dabei selbstverständlich. Wir beraten Sie auch zu Wandbelägen für ein optimales Raumklima.`}
+                image="/images/leistungen/malerarbeiten-innenputz.jpg"
+                alt="Eine Innenwand wird verputzt."
+              />
+              <ServiceBox
+                title="Akustikbeläge"
+                body={`Schalldämmpaneele lassen sich auch nachträglich mit Klebetechniken auf unterschiedliche Untergründe (Mauerwerk, Holz, etc.) im Innen- und Außenbereich aufbringen.
+
+Die Paneele bewirken eine deutliche Schallentkopplung und bieten einen idealen Untergrund für Putz und anschließendes Anstreichen oder Tapezieren.`}
+                image="/images/leistungen/malerarbeiten-akustikbelaege.jpg"
+                alt="Akustikpaneele an einer Wand."
+              />
+              <ServiceBox
+                title="Renovierungen"
+                body={`Sie möchten Ihr gesamtes Haus oder Ihre ganze Wohnung renovieren? Wir führen für Sie Komplettrenovierungen durch – und das mit System!
+
+Angefangen bei der Farbwahl für die unterschiedlichen Räume in ansprechenden Farben, bis zu einer neuen Raumaufteilung und dem Innenausbau, sind wir Ihr fachkundiger Partner.`}
+                image="/images/leistungen/malerarbeiten-renovierung.jpg"
+                alt="Ein Raum während einer Renovierung."
+              />
+            </div>
+          </div>
+        </section>
+        <AngebotCTA />
+      </AnimatedRoutes>
+    </main>
+  </>;
 }

@@ -1,10 +1,14 @@
-import Footer from "../components/Footer";
-import Navbar from "../components/Navbar";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Impressum | LOEWE Meister. Hand. Werk.",
+  description:
+    "Impressum und rechtliche Angaben von LOEWE Meister. Hand. Werk., Kiefernweg 1, 72770 Reutlingen.",
+};
 
 export default function ImpressumPage() {
     return (
         <main>
-<Navbar />
 <section style={{display:"flex",flexDirection:"column",alignContent:"center",justifyContent:"center",paddingTop:"10rem"}}>
     <h1 style={{fontSize:"3rem",marginBottom:"2rem"}}>Impressum</h1>
     <div style={{maxWidth:800}}>
@@ -67,7 +71,6 @@ Ulmenweg 21<br />
 </div>
     
 </section>
-<Footer />
         </main>
     )
 }

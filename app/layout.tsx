@@ -1,11 +1,24 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import LenisProvider from "./components/LenisProvider";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+import { Poppins } from "next/font/google";
+import Preloader, { preloaderScript } from "./components/Preloader";
+
+const body = Poppins({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"]
+})
 
 export const metadata: Metadata = {
   title: "LOEWE Meister. Hand. Werk.",
   description: "LOEWE Meister. Hand. Werk. ist Ihr Partner für anspruchsvolle Arbeiten und Maler in Reutlingen. Wir liefern erstklassige Arbeit, die Ihre Räume in Unikate verwandelt.",
 };
+
+// Wie bisher: im Entwicklungsmodus wird der Loader übersprungen
+const showPreloader = process.env.NODE_ENV !== "development";
 
 export default function RootLayout({
   children,
@@ -13,13 +26,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de" data-scroll-behavior="smooth">
-      
+    <html lang="de" className={`${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {showPreloader && <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />}
+      </head>
       <body>
+        {showPreloader && <Preloader />}
         <LenisProvider>
+          <Navbar />
           {children}
-          </LenisProvider>
-        </body>
+          <Footer />
+        </LenisProvider>
+      </body>
     </html>
   );
 }

@@ -1,62 +1,79 @@
-import ReservationForm from "../../components/ReservationForm";
-import AnimatedRoutes from "../../components/AnimatedRoutes";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
-import GuestListForm from "../../components/ContactForm";
+import type { Metadata } from "next";
+import AnimatedRoutes from "@/app/components/AnimatedRoutes";
 import PageHero from "@/app/components/PageHero";
-import ServiceBox from "@/app/components/ServiceBox";
+import ServiceBox from "@/app/components/cards/ServiceBox";
 import Reveal from "@/app/components/Reveal";
+import AngebotCTA from "@/app/components/AngebotCTA";
 
-export default async function FugenlosPage() {
+export const metadata: Metadata = {
+  title: "Kreativtechnik | LOEWE Meister. Hand. Werk.",
+  description:
+    "Effektbeschichtungen, Zierprofile, Wandbeläge und Schmucktechniken: Kreativtechniken für anspruchsvolle Innenräume.",
+};
 
-  return <AnimatedRoutes>
-    <Navbar />
+export default function KreativtechnikPage() {
+  return <>
     <main>
-      <PageHero 
-      title="Fugenlos"
-      left="Nahtlos"
-      right="Modern"
-      image="/fugenlos.jpeg"
+      <PageHero
+        left="Farben. Formen. Licht."
+        title="Kreativtechnik"
+        right="für anspruchsvolle Innenräume"
+        image="/images/leistungen/kreativtechnik.webp"
       />
-      <section className="section-default">
-        <Reveal denom="content-centered">
-        <h2 className="h2-left">Nahtlose Schönheit für Ihr Badezimmer</h2>
-        <p className="mobile-left" style={{maxWidth:640}}>Fugenlos – dieses Prädikat verspricht eine einzigartige Kombination aus Eleganz, Funktionalität und Komfort. Der nahtlose Ansatz verwandelt Badezimmer in einen Hingucker, der ein zeitloses Design spielend leicht mit Robustheit verbindet.</p>
+      <AnimatedRoutes>
+        <section className="section-default">
+          <Reveal denom="hero-content max-800">
+            <div className="line"></div>
+            <h2 className="h2-left">Wenn Wände <br />sprechen könnten...</h2>
+            <div className="line"></div>
+          </Reveal>
+          <Reveal denom="content-centered">
+            <p style={{ marginTop: 64, maxWidth: 640 }} className="mobile-left">…würden Sie Ihnen ohne Frage dafür danken, dass Sie sich für eine unserer Kreativtechniken entschieden haben!</p>
+            <p className="mobile-left" style={{ maxWidth: 640 }}>Akzente im Eingangsbereich oder die individuelle Gestaltung von Kinderzimmern lassen sich heutzutage mit vielen Profitechniken und Effekten wunderschön umsetzen. Ob Sie Ihr Esszimmer endlich zu einem eleganten Salon aufwerten wollen, oder Ihr Treppenhaus hell und freundlich gestalten wollen: moderne Farben, Beschichtungen und Zierelemente lassen sich unendlich kombinieren und individualisieren.</p>
+            <p className="mobile-left" style={{ maxWidth: 640 }}>Auf dieser Seite erfahren Sie mehr zu unseren Schmucktechniken!</p>
+          </Reveal>
+        </section>
+        <section>
+          <div className="content section-content">
+            <h2 className="h2-left">Unsere Kreativtechniken</h2>
+            <div className="service-grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
+              <ServiceBox
+                title="Effektbeschichtungen"
+                body={`Effektbeschichtungen kombinieren Funktionalität mit Design: Mit unseren speziellen Putzen benötigen Sie keinen zusätzlichen Anstrich und keine Tapezierung mehr.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dank der unendlichen Gestaltungsmöglichkeiten in Form, Farbe und Struktur kommt auch die Individualität nicht zu kurz. Auf Wunsch verleihen wir Ihrem Badezimmer den persönlichen Touch, den es so kein zweites Mal gibt.</p>
+Mit Effektbeschichtungen lassen sich ansprechende Hochglanzeffekte, Mattoptik oder Marmorierungseffekte direkt auf der Putzschicht erzeugen und Wände werden zur optischen und funktionellen Highlights.`}
+                image="/images/leistungen/kreativ-effektbeschichtungen.jpg"
+                alt="Eine Wand mit Effektbeschichtung."
+              />
+              <ServiceBox
+                title="Zierprofile"
+                body={`Stuckelemente aus Styropor oder PU-Schaum sind eine preisgünstige Alternative zu aufwendigen Stuckarbeiten mit Spezialmörteln.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dabei bieten fugenlose Oberflächen nicht nur optische Vorteile. Sie beugen Schimmel vor und sind dank ihrer einfachen Reinigung eine hygienische Lösung, die Ihr Badezimmer in ein echtes Unikat verwandeln werden.</p>
+Veredeln Sie Ihre Räume mit vorgefertigten Stuckleisten, Zierleisten, Rosetten, Konsolen, Pilastern, Halbsäulen etc., die echtem Stuck täuschend ähnlich sehen, und in allen Farben gestrichen werden können.`}
+                image="/images/leistungen/kreativ-zierprofile.jpeg"
+                alt="Zierprofile und Stuckleisten an einer Decke."
+              />
+              <ServiceBox
+                title="Wandbeläge"
+                body={`Insbesondere repräsentative Wandflächen im Eingangs- oder Wohnbereich lassen sich effektvoll durch Spezialtapeten oder Reliefs aufwerten. Für eine besonders kreative Wandgestaltung bieten sich Wandbilder und Wand-Tattoos an.
 
-<p className="mobile-left" style={{maxWidth:640}}>Dank unserer jahrelangen Erfahrung in der Planung, Konstruktion und der Pflege fugenloser Badezimmer wissen wir ganz genau, worauf es ankommt.</p>
+Beispielsweise gestalten wir Kinderzimmer kreativ in den Farben von Superhelden, bringen Einzelmotive als Wandtattoo an oder gestalten Ihren Arbeitsplatz einzigartig mit einer Fototapete Ihrer Wahl. Wir beraten Sie gerne!`}
+                image="/images/leistungen/kreativ-wandbelaege.jpeg"
+                alt="Eine Wand mit einem Wandtattoo."
+              />
+              <ServiceBox
+                title="Schmucktechniken"
+                body={`Wischtechniken, Spachteltechniken und Schmucktechniken veredeln Innenräumen und sorgen für unvergessliche Einblicke. Geben Sie Ihren Räumen den finalen Touch, der Sie zu einem echten Blickfang verwandelt.
 
-<p className="mobile-left" style={{maxWidth:640}}>Das Ergebnis: moderne Räume, die Ihrem Zuhause einen Hauch von Luxus verleihen.</p>
-</Reveal>
-      </section>
-      <section>
-        <div className="content section-content">
-          <h2 className="h2-left">Unsere Leistungen für fugenlose Oberflächen</h2>
-          <div className="service-grid">
-        <ServiceBox
-        title="Design und Planung"
-        body="Der Schritt zum fugenlosen Raum beginnt bei der Planung. Gemeinsam mit Ihnen entwerfen wir ein Design, dass Ihren Vorstellungen entspricht."
-        alt="Ein Foto zeigt die Planung eines fugenlosen Badezimmers"
-        image="/fugenlos.jpeg"/>
-        <ServiceBox
-        title="Aufbringung"
-        body="Dank unserer jahrelangen Erfahrung bringen wir fugenlose Oberflächen in Rekordzeit auf. Unsere Arbeit lässt keine Fragen offen, damit Sie Ihre neuen Innenräume problemlos genießen können."
-        image="/fugenlos.jpeg"
-        alt="Ein Mann bringt eine fugenlose Oberfläche auf." />
-        <ServiceBox
-        title="Reinigung und Pflege"
-        body="Reinigung und eine Erneuerung der Oberflächen gehören ebenfalls zu unserem Angebot. Falls gewünscht, können Ihre Räume auch in anderen Farbtönen überarbeitet werden."
-        alt="Ein Foto zeigt die Planung eines fugenlosen Badezimmers"
-        image="/fugenlos.jpeg"/>
-        </div>
-        </div>
-        
-      </section>
-  <Footer />
-  </main>
-  </AnimatedRoutes>
-  ;
+Mit Schmucktechniken können Sie beispielsweise Ihren Eingangsbereich und Hausflur repräsentativ gestalten. Im Esszimmer kann eine eindrucksvoll gestaltete Decke Ihre Zeit mit Freunden und Familie noch gemütlicher machen.`}
+                image="/images/leistungen/kreativ-schmucktechniken.jpg"
+                alt="Eine Wand, die mit einer Spachteltechnik gestaltet wurde."
+              />
+            </div>
+          </div>
+        </section>
+        <AngebotCTA />
+      </AnimatedRoutes>
+    </main>
+  </>;
 }

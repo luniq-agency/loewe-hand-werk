@@ -1,0 +1,36 @@
+.serviceBox {
+  background-color: var(--smoke-green);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.serviceBoxContent {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 1rem;
+  padding: 1.25rem;
+  text-align: left;
+}
+
+.serviceBoxHeader {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.serviceCardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 420px;
+}
+
+.serviceCardSubtitle {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  text-align: left;
+}

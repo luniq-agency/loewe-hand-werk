@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import RevealLetters from "./RevealLetters";
 
 interface HeroProps {
@@ -5,6 +6,7 @@ title: string,
 left: string,
 right: string,
 image?: string,
+children?: ReactNode;
 }
 
 export default function PageHero(props: HeroProps) {
@@ -23,16 +25,16 @@ export default function PageHero(props: HeroProps) {
                       once={true}
                       delay={0}
                     />
-          <RevealLetters
-                    text={props.title}
-                    charDelay={0.04}
-                    duration={0.45}
-                    initialY={8}
-                    className="h1"
-                    revealOnView={true}
-                    once={true}
-                    delay={0.8}
-                  />
+  <RevealLetters
+    text={props.title}
+    charDelay={0.04}
+    duration={0.45}
+    initialY={8}
+    className="h1"
+    revealOnView={true}
+    once={true}
+    delay={0.3}
+  />
           <RevealLetters
                       text={props.right}
                       charDelay={0.04}

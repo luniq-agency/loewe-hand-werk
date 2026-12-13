@@ -1,15 +1,19 @@
+import type { Metadata } from "next";
 import AnimatedRoutes from "../components/AnimatedRoutes";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import PageHero from "@/app/components/PageHero";
-import ServiceBox from "@/app/components/ServiceBox";
+import ServiceBox from "@/app/components/cards/ServiceBox";
 import Reveal from "@/app/components/Reveal";
 import RevealStatic from "@/app/components/RevealStatic";
+
+export const metadata: Metadata = {
+  title: "Referenzen | LOEWE Meister. Hand. Werk.",
+  description:
+    "Referenzen von LOEWE Meister. Hand. Werk.: Projekte im Innen- und Außenbereich aus Reutlingen und Umgebung.",
+};
 
 export default async function ProfilePage() {
 
   return <AnimatedRoutes>
-    <Navbar light={true} />
     <main>
       <PageHero 
       title="Referenzen"
@@ -39,7 +43,6 @@ export default async function ProfilePage() {
         </div>
         
       </section>
-  <Footer />
   </main>
   </AnimatedRoutes>
   ;
