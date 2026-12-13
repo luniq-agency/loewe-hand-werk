@@ -1,6 +1,25 @@
-node_modules
-node_modules
+# Abhängigkeiten
+node_modules/
+
+# Next.js Build-Ausgabe
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment
+.netlify/
+.vercel/
 
 # Umgebungsvariablen (enthalten Supabase-Keys)
-.env*.local
 .env
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System
+.DS_Store
