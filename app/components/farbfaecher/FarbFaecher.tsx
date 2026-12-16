@@ -28,6 +28,24 @@ export const FARBEN: Farbe[] = [
 
 const FAECHER_WINKEL = 120; // Öffnungswinkel des Fächers in Grad
 
+/** Vorschau-Motive: Foto + Maske (Alpha = einzufärbende Fläche) */
+const SZENEN = {
+  innen: {
+    label: "Innenraum",
+    bild: "/images/farbfaecher/raum.jpg",
+    maske: "/images/farbfaecher/raum-wand-maske.png",
+    alt: (farbe: string) => `Wohnzimmer mit Wand in ${farbe}`,
+  },
+  aussen: {
+    label: "Außenansicht",
+    bild: "/images/farbfaecher/haus.jpg",
+    maske: "/images/farbfaecher/haus-fassade-maske.png",
+    alt: (farbe: string) => `Einfamilienhaus mit Fassade in ${farbe}`,
+  },
+} as const;
+
+type Szene = keyof typeof SZENEN;
+
 function hexToRgb(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
@@ -42,6 +60,8 @@ function isLight(hex: string) {
 export default function FarbFaecher() {
   const [index, setIndex] = useState(15); // Start: Denim Blue
   const [transparenz, setTransparenz] = useState(0); // 0 % = voll deckend
+  const [szene, setSzene] = useState<Szene>("innen");
+  const motiv = SZENEN[szene];
 
   const farbe = FARBEN[index];
   const { r, g, b } = hexToRgb(farbe.hex);
@@ -84,21 +104,44 @@ export default function FarbFaecher() {
 
       {/* Vorschau + Regler */}
       <div className="farbfaecher-detail">
-        <div className="farbfaecher-preview">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="farbfaecher-room-photo"
-            src="/images/farbfaecher/raum.jpg"
-            alt={`Wohnzimmer mit Wand in ${farbe.name}`}
-            width={1600}
-            height={1066}
-          />
-          {/* Farbschicht nur auf der Wand (Maske), per multiply bleibt die Putzstruktur sichtbar */}
-          <div
-            className="farbfaecher-wall-tint"
-            aria-hidden="true"
-            style={{ backgroundColor: farbe.hex, opacity: deckkraft }}
-          />
+        <div className="farbfaecher-preview-column">
+          <div className="farbfaecher-szenen" role="tablist" aria-label="Vorschau wählen">
+            {(Object.keys(SZENEN) as Szene[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={szene === key}
+                className={`farbfaecher-szene${szene === key ? " is-active" : ""}`}
+                onClick={() => setSzene(key)}
+              >
+                {SZENEN[key].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="farbfaecher-preview">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={motiv.bild}
+              className="farbfaecher-room-photo"
+              src={motiv.bild}
+              alt={motiv.alt(farbe.name)}
+              width={1600}
+              height={1066}
+            />
+            {/* Farbschicht nur auf Wand bzw. Fassade (Maske), per multiply bleibt die Struktur sichtbar */}
+            <div
+              className="farbfaecher-wall-tint"
+              aria-hidden="true"
+              style={{
+                backgroundColor: farbe.hex,
+                opacity: deckkraft,
+                WebkitMaskImage: `url("${motiv.maske}")`,
+                maskImage: `url("${motiv.maske}")`,
+              }}
+            />
+          </div>
         </div>
 
         <div className="farbfaecher-info">

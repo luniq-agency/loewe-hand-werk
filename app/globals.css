@@ -4,7 +4,7 @@
 @font-face {
   font-family: "Poiret One";
   font-weight: 300;
-  src: url("/fonts/PoiretOne-Regular.ttf") format("truetype");
+  src: url("/fonts/PoiretOne-Regular.woff2") format("woff2"), url("/fonts/PoiretOne-Regular.ttf") format("truetype");
   font-display: swap;
   font-style: normal;
 }
@@ -19,7 +19,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Light.ttf") format("truetype");
+  src: url("/fonts/poppins/Poppins-Light.woff2") format("woff2"), url("/fonts/poppins/Poppins-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -27,7 +27,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Regular.ttf") format("truetype");
+  src: url("/fonts/poppins/Poppins-Regular.woff2") format("woff2"), url("/fonts/poppins/Poppins-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Medium.ttf") format("truetype");
+  src: url("/fonts/poppins/Poppins-Medium.woff2") format("woff2"), url("/fonts/poppins/Poppins-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -43,7 +43,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Bold.ttf") format("truetype");
+  src: url("/fonts/poppins/Poppins-Bold.woff2") format("woff2"), url("/fonts/poppins/Poppins-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -177,6 +177,65 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+}
+
+/* Referenzen (app/referenzen/page.tsx) */
+/* Raster für ReviewCards (Startseite + Referenzen) */
+.review-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin: 64px 0 48px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.referenzen-galerie {
+  columns: 3;
+  column-gap: 1rem;
+  width: 100%;
+}
+
+.referenzen-projekt {
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.referenzen-projekt img {
+  display: block;
+  transition: transform 0.6s ease;
+  width: 100%;
+}
+
+.referenzen-projekt:hover img {
+  transform: scale(1.04);
+}
+
+.referenzen-projekt figcaption {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  bottom: 0;
+  color: white;
+  font-family: "Poiret One";
+  font-size: 1.3rem;
+  left: 0;
+  padding: 2.5rem 1.25rem 1rem;
+  position: absolute;
+  right: 0;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+@media only screen and (max-width: 768px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+    margin: 32px 0;
+  }
+
+  .referenzen-galerie {
+    columns: 1;
+  }
 }
 
 /* 404-Seite – app/not-found.tsx */
@@ -362,6 +421,36 @@ button.farbfaecher-strip:focus-visible {
   grid-template-columns: 1.4fr 1fr;
 }
 
+.farbfaecher-preview-column {
+  display: flex; /* Umschalter + Vorschau */
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.farbfaecher-szenen {
+  border: 1px solid var(--foreground);
+  display: flex;
+  padding: 3px;
+  width: fit-content;
+}
+
+button.farbfaecher-szene {
+  background-color: transparent;
+  border: none;
+  color: var(--foreground);
+  font-size: 0.8rem;
+  padding: 0.6rem 1.25rem;
+}
+
+button.farbfaecher-szene:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+button.farbfaecher-szene.is-active {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
 .farbfaecher-preview {
   align-self: start;
   aspect-ratio: 1600 / 1066;
@@ -380,8 +469,6 @@ button.farbfaecher-strip:focus-visible {
 
 /* Farbschicht: nur sichtbar, wo die Maske die Wand markiert */
 .farbfaecher-wall-tint {
-  -webkit-mask-image: url("/images/farbfaecher/raum-wand-maske.png");
-  mask-image: url("/images/farbfaecher/raum-wand-maske.png");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   inset: 0;
@@ -860,6 +947,11 @@ h3 {
 .image-gallery {
   position: relative;
   height: auto;
+}
+
+/* Zoom-Container der Galerie immer über die volle Breite (nicht nach Bildgröße schrumpfen) */
+.image-gallery > div {
+  width: 100%;
 }
 
 input,

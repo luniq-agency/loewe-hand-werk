@@ -28,6 +28,9 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Wichtigste Schriften früh laden (Überschriften + Fließtext) */}
+        <link rel="preload" href="/fonts/PoiretOne-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {showPreloader && <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />}
       </head>
       <body>

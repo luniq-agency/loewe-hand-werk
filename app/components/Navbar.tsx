@@ -127,7 +127,7 @@ export default function Navbar(props: NavbarProps) {
         </div>
       </Sidebar>
       <div className="navbar-inner">
-        <Link href="/"> <img className={light ? "logo logo-inverted" : "logo"} src="/logo-transparent.png" width={scrolled ? 40 : 64} height={scrolled ? 40 : 64} alt="Das LOEWE Meister. Hand. Werk. Logo" /></Link>
+        <Link href="/"> <Image className={light ? "logo logo-inverted" : "logo"} src="/logo-transparent.png" width={64} height={80} loading="eager" sizes="64px" style={{ height: "auto", width: scrolled ? 40 : 64 }} alt="Das LOEWE Meister. Hand. Werk. Logo" /></Link>
         <div className={light ? "line-light" : "line"}></div>
         <div className="menu-wrapper" >
           <Button className="button-transparent" aria-label="Button zum Öffnen des Menüs" onClick={() => setVisible(true)} style={{ backgroundColor: 'transparent' }}><img className={light ? "menu-icon menu-icon-light" : "menu-icon"} alt="Menü Icon" src="/menu-icon.svg" /></Button>

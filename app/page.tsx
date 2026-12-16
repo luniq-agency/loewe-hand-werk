@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import AnimatedRoutes from "./components/AnimatedRoutes";
 import ServiceCard from "./components/cards/ServiceCard";
+import ReviewCard from "./components/cards/ReviewCard";
+import { reviews } from "@/lib/reviews";
 import Reveal from "./components/Reveal";
 import RevealLetters from "./components/RevealLetters";
 import RevealStatic from "./components/RevealStatic";
@@ -70,16 +73,16 @@ export default function Homepage() {
         </section>
         <section className="image-gallery">
           <ScrollZoom denom="gallery-1">
-            <img src="/images/glassfassade.avif" className="gallery-image" alt="Ein Foto zeigt eine wunderschöne Glassfassade mit Ausblick auf einen Garten." />
+            <Image src="/images/glassfassade.avif" alt="Ein Foto zeigt eine wunderschöne Glassfassade mit Ausblick auf einen Garten." width={4608} height={3456} sizes="100vw" className="gallery-image" />
           </ScrollZoom>
           <ScrollZoom denom="gallery-2">
-            <img src="/images/badezimmer-fugenlos.avif" className="gallery-image" alt="Ein Foto zeigt ein fugenloses Badezimmer." />
+            <Image src="/images/badezimmer-fugenlos.avif" alt="Ein Foto zeigt ein fugenloses Badezimmer." width={2000} height={1500} sizes="100vw" className="gallery-image" />
           </ScrollZoom>
           <ScrollZoom denom="gallery-3">
-            <img src="/images/kueche.avif" className="gallery-image" alt="Ein Foto zeigt eine Küche." />
+            <Image src="/images/kueche.avif" alt="Ein Foto zeigt eine Küche." width={4000} height={3000} sizes="100vw" className="gallery-image" />
           </ScrollZoom>
           <ScrollZoom denom="gallery-4">
-            <img src="/images/boden.avif" className="gallery-image" alt="Ein Foto zeigt einen Boden, der von LOEWE Meister. Hand. Werk. verlegt wurde." />
+            <Image src="/images/boden.avif" alt="Ein Foto zeigt einen Boden, der von LOEWE Meister. Hand. Werk. verlegt wurde." width={4000} height={3000} sizes="100vw" className="gallery-image" />
           </ScrollZoom>
 
         </section>
@@ -130,8 +133,24 @@ export default function Homepage() {
           <Button label="Jetzt Kontakt aufnehmen" link="/kontakt" />
           <DividerBlock height={5} />
           <RevealStatic denom="full-width">
-            <img className="about-image" src="/images/tim-loewe-meister-hand-werk.avif" alt="Ein Foto zeigt Tim LOEWE, den Inhaber des Maler- und Fachbetriebs von LOEWE Meister. Hand. Werk." />
+            <Image src="/images/tim-loewe-meister-hand-werk.avif" alt="Ein Foto zeigt Tim LOEWE, den Inhaber des Maler- und Fachbetriebs von LOEWE Meister. Hand. Werk." width={2000} height={1500} sizes="100vw" className="about-image" />
           </RevealStatic>
+        </section>
+        <section className="section-default">
+          <Reveal denom="hero-content max-800">
+            <div className="line" style={{ width: "100%" }}></div>
+            <h2>Kundenstimmen</h2>
+            <div className="line" style={{ width: "100%" }}></div>
+          </Reveal>
+          <Reveal denom="content-centered">
+            <p style={{ textAlign: "center", maxWidth: 640, marginTop: 32 }}>Was unsere Kundinnen und Kunden über die Zusammenarbeit mit LOEWE Meister. Hand. Werk. sagen.</p>
+          </Reveal>
+          <Reveal denom="review-grid">
+            {reviews.slice(0, 3).map((review) => (
+              <ReviewCard key={review.name} {...review} />
+            ))}
+          </Reveal>
+          <Button label="Alle Referenzen ansehen" link="/referenzen" />
         </section>
         <section className="left-to-right">
           <div className="slick-wrapper">
@@ -169,22 +188,22 @@ export default function Homepage() {
           <Reveal>
             <div className="partner-grid">
               <div id="partner-1" className="partner-white">
-                <img src="/partner/brillux.png" alt="Das Logo von Brillux." />
+                <Image src="/partner/brillux.png" alt="Das Logo von Brillux." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
               <div id="partner-2" className="partner-black">
-                <img src="/partner/murface.png" alt="Das Logo von Murface." />
+                <Image src="/partner/murface.png" alt="Das Logo von Murface." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
               <div id="partner-3" className="partner-white">
-                <img src="/partner/brillux.png" alt="Das Logo von Brillux." />
+                <Image src="/partner/brillux.png" alt="Das Logo von Brillux." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
               <div id="partner-4" className="partner-black">
-                <img src="/partner/baqua.png" alt="Das Logo von Baqua." />
+                <Image src="/partner/baqua.png" alt="Das Logo von Baqua." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
               <div id="partner-5" className="partner-white">
-                <img src="/partner/dracholin.png" alt="Das Logo von Dracholin." />
+                <Image src="/partner/dracholin.png" alt="Das Logo von Dracholin." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
               <div id="partner-6" className="partner-black">
-                <img src="/partner/baqua.png" alt="Das Logo von Baqua." />
+                <Image src="/partner/baqua.png" alt="Das Logo von Baqua." width={500} height={500} sizes="(max-width: 768px) 45vw, 200px" />
               </div>
 
             </div>
