@@ -4,7 +4,9 @@
 @font-face {
   font-family: "Poiret One";
   font-weight: 300;
-  src: url("/fonts/PoiretOne-Regular.woff2") format("woff2"), url("/fonts/PoiretOne-Regular.ttf") format("truetype");
+  src:
+    url("/fonts/PoiretOne-Regular.woff2") format("woff2"),
+    url("/fonts/PoiretOne-Regular.ttf") format("truetype");
   font-display: swap;
   font-style: normal;
 }
@@ -17,40 +19,8 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Light.woff2") format("woff2"), url("/fonts/poppins/Poppins-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Regular.woff2") format("woff2"), url("/fonts/poppins/Poppins-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Medium.woff2") format("woff2"), url("/fonts/poppins/Poppins-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("/fonts/poppins/Poppins-Bold.woff2") format("woff2"), url("/fonts/poppins/Poppins-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: 8rem;
 }
 
@@ -91,7 +61,7 @@ body {
   background-image: url("/fassade.jpg");
   background-size: cover;
   color: var(--foreground);
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 18px;
   font-weight: 400;
   margin: 0px;
@@ -273,8 +243,14 @@ button {
 }
 
 @keyframes notfound-fade-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -300,7 +276,9 @@ button {
   padding: 1.5rem;
   position: relative;
   text-align: left;
-  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
 }
 
 .notfound-link:hover {
@@ -336,19 +314,236 @@ button {
 }
 
 /* Farbfächer – components/farbfaecher/FarbFaecher.tsx */
+#farbfaecher {
+  padding: 0; /* Farbfächer über die volle Breite */
+}
+
 .farbfaecher {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+  height: clamp(560px, 88vh, 980px);
+  overflow: hidden;
+  position: relative;
   width: 100%;
 }
 
+/* Rahmen für Vorschau, Umschalter, Unschärfe und Dock */
+.farbfaecher-viewport {
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+/* Vorschau füllt die ganze Fläche */
+.farbfaecher-stage {
+  inset: 0;
+  position: absolute;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.farbfaecher-room-photo {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+}
+
+/* Farbschicht: nur sichtbar, wo die Maske die Wand markiert – Maske wird wie das Foto zugeschnitten */
+.farbfaecher-wall-tint {
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  transition: background-color 0.4s ease, opacity 0.2s ease;
+}
+
+/* Unschärfe, solange der Fächer geöffnet ist */
+.farbfaecher-backdrop {
+  backdrop-filter: blur(0px);
+  background-color: rgba(0, 0, 0, 0);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: backdrop-filter 0.4s ease, background-color 0.4s ease;
+  z-index: 3;
+}
+
+.farbfaecher.is-open .farbfaecher-backdrop {
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Umschalter der Ansichten: oben links, unterhalb der fixierten Navbar */
+.farbfaecher-szenen {
+  background-color: var(--background);
+  border: 1px solid var(--foreground);
+  display: flex;
+  left: 1.5rem;
+  padding: 3px;
+  position: absolute;
+  top: 6.5rem;
+  z-index: 2;
+}
+
+button.farbfaecher-szene {
+  background-color: transparent;
+  border: none;
+  color: var(--foreground);
+  font-size: 0.8rem;
+  padding: 0.6rem 1.25rem;
+}
+
+button.farbfaecher-szene:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+button.farbfaecher-szene.is-active {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+/* Info-Box – unten rechts, fester Hintergrund */
+.farbfaecher-info {
+  background-color: var(--background);
+  border: 1px solid var(--foreground);
+  bottom: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  position: absolute;
+  right: 1.5rem;
+  text-align: left;
+  width: 300px;
+  z-index: 2;
+}
+
+.farbfaecher-info-head {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.farbfaecher-info-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  height: 48px;
+  transition: background-color 0.4s ease;
+  width: 48px;
+}
+
+.farbfaecher-gruppe {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.farbfaecher-name {
+  font-size: 1.8rem;
+  text-align: left;
+}
+
+.farbfaecher-werte {
+  border-bottom: 1px solid var(--foreground);
+  border-top: 1px solid var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.6rem 0;
+}
+
+.farbfaecher-werte div {
+  display: flex;
+  font-size: 0.85rem;
+  justify-content: space-between;
+}
+
+.farbfaecher-werte dt {
+  font-weight: 600;
+}
+
+.farbfaecher-werte dd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0;
+}
+
+.farbfaecher-slider-label {
+  display: flex;
+  font-size: 0.8rem;
+  font-weight: 600;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+
+.farbfaecher-slider {
+  cursor: pointer;
+  width: 100%;
+}
+
+.farbfaecher-disclaimer {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+/* Dock unten */
+.farbfaecher-dock {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+button.farbfaecher-dock-toggle {
+  align-items: center;
+  border: 1px solid var(--foreground);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  font-size: 0.8rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.25rem 0.6rem 0.6rem;
+  white-space: nowrap;
+}
+
+.farbfaecher-dock-swatch {
+  border: 2px solid var(--background);
+  height: 28px;
+  transition: background-color 0.4s ease;
+  width: 28px;
+}
+
+.farbfaecher-dock-chevron {
+  font-size: 0.9rem;
+}
+
+/* Fächer: geschlossen unterhalb des Docks versteckt, geöffnet fährt er hoch */
 .farbfaecher-fan-wrapper {
   display: flex;
   justify-content: center;
-  overflow: hidden;
-  padding-top: 2rem;
-  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: max-height 0.45s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease, transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.farbfaecher.is-open .farbfaecher-fan-wrapper {
+  max-height: 400px;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .farbfaecher-fan {
@@ -362,7 +557,7 @@ button.farbfaecher-strip {
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 6px 6px 2px 2px;
   bottom: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   height: 300px;
   left: 50%;
@@ -375,17 +570,17 @@ button.farbfaecher-strip {
 }
 
 button.farbfaecher-strip:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 button.farbfaecher-strip.is-active {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  outline: 2px solid var(--foreground);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  outline: 2px solid var(--background);
   outline-offset: 2px;
 }
 
 button.farbfaecher-strip:focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--background);
   outline-offset: 2px;
 }
 
@@ -414,150 +609,65 @@ button.farbfaecher-strip:focus-visible {
   z-index: 100;
 }
 
-.farbfaecher-detail {
-  align-items: stretch;
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: 1.4fr 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .farbfaecher-fan-wrapper,
+  .farbfaecher-backdrop,
+  button.farbfaecher-strip {
+    transition: none;
+  }
 }
 
-.farbfaecher-preview-column {
-  display: flex; /* Umschalter + Vorschau */
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.farbfaecher-szenen {
-  border: 1px solid var(--foreground);
-  display: flex;
-  padding: 3px;
-  width: fit-content;
-}
-
-button.farbfaecher-szene {
-  background-color: transparent;
-  border: none;
-  color: var(--foreground);
-  font-size: 0.8rem;
-  padding: 0.6rem 1.25rem;
-}
-
-button.farbfaecher-szene:hover {
-  background-color: rgba(0, 0, 0, 0.06);
-}
-
-button.farbfaecher-szene.is-active {
-  background-color: var(--foreground);
-  color: var(--background);
-}
-
-.farbfaecher-preview {
-  align-self: start;
-  aspect-ratio: 1600 / 1066;
-  border: 1px solid var(--foreground);
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-}
-
-.farbfaecher-room-photo {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
-}
-
-/* Farbschicht: nur sichtbar, wo die Maske die Wand markiert */
-.farbfaecher-wall-tint {
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  inset: 0;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  position: absolute;
-  transition: background-color 0.4s ease, opacity 0.2s ease;
-}
-
-.farbfaecher-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  text-align: left;
-}
-
-.farbfaecher-gruppe {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  opacity: 0.7;
-  text-transform: uppercase;
-}
-
-.farbfaecher-name {
-  text-align: left;
-}
-
-.farbfaecher-werte {
-  border-bottom: 1px solid var(--foreground);
-  border-top: 1px solid var(--foreground);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0.5rem 0;
-  padding: 0.75rem 0;
-}
-
-.farbfaecher-werte div {
-  display: flex;
-  font-size: 0.9rem;
-  justify-content: space-between;
-}
-
-.farbfaecher-werte dt {
-  font-weight: 600;
-}
-
-.farbfaecher-werte dd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  margin: 0;
-}
-
-.farbfaecher-slider-label {
-  display: flex;
-  font-size: 0.85rem;
-  font-weight: 600;
-  justify-content: space-between;
-  text-transform: uppercase;
-}
-
-.farbfaecher-slider {
-  cursor: pointer;
-  width: 100%;
-}
-
-.farbfaecher-hint,
-.farbfaecher-disclaimer {
-  font-size: 0.8rem;
-}
-
-.farbfaecher-disclaimer {
-  opacity: 0.7;
-}
-
+/* Mobil: Info-Box unter der Vorschau, Fächer kleiner */
 @media only screen and (max-width: 768px) {
-  .farbfaecher-fan-wrapper {
-    height: 220px;
+  .farbfaecher {
+    height: auto;
+    overflow: visible;
+  }
+
+  .farbfaecher-viewport {
+    height: 75vh;
+    min-height: 460px;
+    position: relative;
+  }
+
+  .farbfaecher-szenen {
+    left: 1rem;
+    right: 1rem;
+    top: 5.5rem; /* unter der Navbar */
+  }
+
+  button.farbfaecher-szene {
+    flex: 1;
+  }
+
+  button.farbfaecher-szene {
+    font-size: 0.7rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  button.farbfaecher-dock-toggle {
+    margin-bottom: 1rem;
+  }
+
+  .farbfaecher.is-open .farbfaecher-fan-wrapper {
+    max-height: 210px;
   }
 
   .farbfaecher-fan {
+    margin-bottom: -162px; /* Platz, den der verkleinerte Fächer nicht braucht */
     transform: scale(0.55);
     transform-origin: top center;
   }
 
-  .farbfaecher-detail {
-    display: flex;
-    flex-direction: column;
+  .farbfaecher-info {
+    border-left: none;
+    border-right: none;
+    bottom: auto;
+    box-shadow: none;
+    position: relative;
+    right: auto;
+    width: 100%;
   }
-
 }
 
 /* Standortkarte (components/map/LocationMap.tsx) */

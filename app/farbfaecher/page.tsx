@@ -4,6 +4,8 @@ import PageHero from "@/app/components/PageHero";
 import Reveal from "@/app/components/Reveal";
 import AngebotCTA from "@/app/components/AngebotCTA";
 import FarbFaecher from "@/app/components/farbfaecher/FarbFaecher";
+import Button from "../components/buttons/Button";
+import DividerBlock from "../components/layout/DividerBlock";
 
 export const metadata: Metadata = {
   title: "Farbfächer | LOEWE Meister. Hand. Werk.",
@@ -19,7 +21,10 @@ export default function FarbfaecherPage() {
         title="Ihre Farbe"
         right="ganz einfach"
         image="/images/farbfaecher/hero.jpg"
-      />
+      >
+        <DividerBlock height={1} />
+        <Button label="Zum Farbfächer" link="#farbfaecher" />
+      </PageHero>
       <AnimatedRoutes>
         <section className="section-default">
           <Reveal denom="hero-content max-800">
@@ -32,11 +37,8 @@ export default function FarbfaecherPage() {
             <p className="mobile-left" style={{ maxWidth: 640 }}>Wählen Sie einfach eine Farbe aus dem Fächer und passen Sie die Transparenz an, um zu sehen, wie der Ton als deckender Anstrich oder als lasierende Oberfläche wirkt. Für die finale Entscheidung beraten wir Sie gerne persönlich – mit echten Farbmustern direkt bei Ihnen vor Ort.</p>
           </Reveal>
         </section>
-        <section>
-          <div className="content section-content">
-            <h2 className="h2-left">Der LOEWE Farbfächer</h2>
-            <FarbFaecher />
-          </div>
+        <section id="farbfaecher" aria-label="Der LOEWE Farbfächer">
+          <FarbFaecher />
         </section>
         <AngebotCTA />
       </AnimatedRoutes>
